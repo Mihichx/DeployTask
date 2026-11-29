@@ -1,0 +1,8 @@
+#nprogress .bar {
+    background: #ef4444 !important;
+    height: 2px !important;
+}
+
+#nprogress .peg {
+    box-shadow: 0 0 10px #ef4444, 0 0 5px #f97316 !important;
+}

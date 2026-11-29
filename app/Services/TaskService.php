@@ -12,7 +12,6 @@ class TaskService
     public function getTasks(?int $teamId = null): Collection
     {
         $userId = auth()->id();
-
         return Task::query()
             ->whereNull('parent_id')
             ->when($teamId, fn($query) => $query->where('team_id', $teamId))

@@ -1,0 +1,25 @@
+html.is-focus-mode [data-focus-hide] {
+    display: none !important;
+}
+
+[data-focus-show] {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 40;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+html:not(.is-focus-mode) [data-focus-show] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+html.is-focus-mode [data-focus-show] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+    pointer-events: auto;
+}

@@ -4,7 +4,7 @@
     $login = $user?->login ?? 'guest';
 @endphp
 
-<div class="flex items-center justify-between gap-2 rounded-lg bg-zinc-950/80 p-2 border border-zinc-800/80">
+<div class="flex items-center justify-between gap-2 rounded-lg bg-zinc-950/80 p-2">
     <div class="flex items-center gap-2.5 min-w-0">
         <div
             class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-red-600 to-orange-500 text-xs font-bold text-white shadow-sm">

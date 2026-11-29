@@ -1,5 +1,5 @@
 <aside data-focus-hide x-bind="sidebarTransition"
-    class="w-60 shrink-0 bg-zinc-900/70 border-r border-zinc-800/80 p-4 flex flex-col justify-between backdrop-blur-sm">
+    class="w-50 shrink-0 bg-zinc-900/70 p-4 flex flex-col justify-between backdrop-blur-sm">
 
     <!-- Верхняя часть: логотип и меню -->
     <div>
@@ -7,7 +7,7 @@
             <a href="/" wire:navigate class="flex items-center gap-2.5 group">
                 <img src="{{ Vite::asset('resources/img/logo.svg') }}" alt="DeployTask Logo"
                     class="h-8 w-8 object-contain group-hover:scale-105 transition-transform">
-                <span class="text-lg font-bold tracking-tight text-white">
+                <span class="mr-10 text-lg font-bold tracking-tight text-white">
                     Deploy<span class="text-red-500">Task</span>
                 </span>
             </a>

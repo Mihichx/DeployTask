@@ -3,7 +3,7 @@
 <div wire:key="status-{{ $status->id }}" @dragenter.prevent="enterColumn({{ $status->id }})"
     @dragover.prevent="enterColumn({{ $status->id }})" @dragleave.self="leaveColumn({{ $status->id }})"
     @drop.prevent="dropTask({{ $status->id }})" style="border-top-color: {{ $status->color }};"
-    class="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900/50 border-t-2 p-3 transition-colors duration-200">
+    class="flex flex-col rounded-xl bg-zinc-900/50 border-t-2 p-3 transition-colors duration-200">
 
     <!-- Заголовок -->
     <div class="mb-3 flex items-center justify-between px-1">
@@ -44,7 +44,7 @@
 
         <div data-empty
             class="{{ $tasks->isNotEmpty() ? 'hidden' : '' }} flex h-24 items-center justify-center rounded-lg border border-dashed border-zinc-800/70 text-xs text-zinc-600">
-            Здесь пока чисто и спокойно
+            Тут пока гуляет ветер
         </div>
     </div>
 </div>

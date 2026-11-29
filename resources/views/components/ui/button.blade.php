@@ -3,7 +3,7 @@
 <button
     {{ $attributes->merge([
         'type' => 'submit',
-        'class' => 'inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-red-600/20 hover:bg-red-500 disabled:opacity-70 disabled:cursor-not-allowed transition',
+        'class' => 'btn-danger',
     ]) }}
     @if($target) wire:loading.attr="disabled" wire:target="{{ $target }}" @endif
 >

@@ -1,0 +1,14 @@
+html,
+body {
+    background-color: #09090b;
+    color: #ffffff;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Отключаем анимации только в первую долю секунды при загрузке страницы */
+html.no-transitions * {
+    transition: none !important;
+}

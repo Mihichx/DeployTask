@@ -1,18 +1,20 @@
-@props(['label', 'name', 'id' => null])
+@props(['label' => null, 'name', 'id' => null])
 
 @php $inputId = $id ?? $name; @endphp
 
 <div>
-    <label for="{{ $inputId }}" class="mb-1.5 block text-xs font-medium text-zinc-300">
-        {{ $label }}
-    </label>
+    @if($label)
+        <label for="{{ $inputId }}" class="mb-1.5 block text-xs font-medium text-zinc-300">
+            {{ $label }}
+        </label>
+    @endif
 
     <input
         id="{{ $inputId }}"
         name="{{ $name }}"
         {{ $attributes->merge([
             'type' => 'text',
-            'class' => 'w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500/30 transition',
+            'class' => 'input',
         ]) }}
     >
 

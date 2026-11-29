@@ -98,18 +98,17 @@ new class extends Component {
         </div>
 
         <form wire:submit="addTask" class="flex gap-2">
-            <input type="text" wire:model="newTaskTitle" placeholder="Новая задача..."
-                class="w-64 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-red-500 focus:outline-none">
-            <button type="submit"
-                class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-red-600/20 hover:bg-red-500 transition">
+            <x-ui.input type="text" name="task" wire:model="newTaskTitle"
+                placeholder="Новая задача..." />
+            <x-ui.button target="addTask" loading-text="Создаём...">
                 + Добавить
-            </button>
+            </x-ui.button>
         </form>
     </div>
 
     <!-- Плавающая панель в режиме фокусировки -->
     <div data-focus-show
-        class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-950/90 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-md">
+        class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-xl bg-zinc-900/70 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-md">
 
         <x-kanban.team-select :teams="$this->teams" :selectedTeamId="$selectedTeamId" direction="up" />
 
