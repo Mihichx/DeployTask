@@ -19,8 +19,8 @@ return new class extends Migration
             $table->integer('wakapi_logged_time')->default(0);
             $table->integer('total_actual_time')->default(0);
             $table->boolean('is_overdue')->default(false);
-            $table->foreignId('task_id')->constrained('tasks')->onDelete('cascade');
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('task_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

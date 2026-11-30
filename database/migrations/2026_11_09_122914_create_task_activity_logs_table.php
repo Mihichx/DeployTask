@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('action');
             $table->text('old_value')->nullable();
             $table->text('new_value')->nullable();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('task_id')->constrained('tasks')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('task_id')->constrained()->cascadeOnDelete();
             $table->string('previous_hash', 64)->nullable();
             $table->string('hash', 64);
             $table->timestamps();
