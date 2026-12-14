@@ -112,7 +112,7 @@ new class extends Component {
 
         <x-kanban.team-select :teams="$this->teams" :selectedTeamId="$selectedTeamId" direction="up" />
 
-        <button type="button" @click="toggleFocus(false)"
+        <button type="button" @click="$store.focus.toggle(false)"
             class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-zinc-400 hover:bg-zinc-900 hover:text-white transition-colors">
             <span>Обычный вид</span>
             <kbd class="rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
