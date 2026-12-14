@@ -5,7 +5,8 @@ use App\Models\LoginPhrase;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-new #[Layout('layouts.guest')] class extends Component {
+new #[Layout('layouts.guest')] class extends Component
+{
     public LoginForm $form;
     public array $phrases = [];
 
@@ -45,25 +46,30 @@ new #[Layout('layouts.guest')] class extends Component {
     </div>
 
     <!-- Форма входа -->
-    <form wire:submit="login" class="space-y-4 rounded-2xl bg-zinc-900/60 p-6 shadow-2xl backdrop-blur-sm">
+    <div class="space-y-4 rounded-2xl bg-zinc-900/60 p-6 shadow-2xl backdrop-blur-sm">
+        <form wire:submit="login" class="space-y-4">
 
-        <x-ui.input label="Логин или Email" name="form.login" wire:model="form.login"
-            placeholder="owner_ivan или owner@example.com" autofocus />
+            <x-ui.input label="Логин или Email" name="form.login" wire:model="form.login"
+                placeholder="owner_ivan или owner@example.com" autofocus />
 
-        <x-ui.input type="password" label="Пароль" name="form.password" wire:model="form.password"
-            placeholder="Минимум 8 символов" />
+            <x-ui.input type="password" label="Пароль" name="form.password" wire:model="form.password"
+                placeholder="Минимум 8 символов" />
 
-        <div class="flex items-center justify-between pt-1">
-            <label class="flex cursor-pointer items-center gap-2 text-xs text-zinc-400 hover:text-zinc-200">
-                <x-ui.input type="checkbox" name="form.remember" wire:model="form.remember"/>
-                <span>Запомнить меня</span>
-            </label>
-        </div>
+            <div class="flex items-center justify-between pt-1">
+                <label class="flex cursor-pointer items-center gap-2 text-xs text-zinc-400 hover:text-zinc-200">
+                    <x-ui.input type="checkbox" name="form.remember" wire:model="form.remember" />
+                    <span>Запомнить меня</span>
+                </label>
+            </div>
 
-        <x-ui.button target="login" loading-text="Входим..." class="w-full">
-            Войти
-        </x-ui.button>
-    </form>
+            <x-ui.button target="login" loading-text="Входим..." class="w-full">
+                Войти
+            </x-ui.button>
+        </form>
+        <x-layouts.nav-link center href="/register" :active="request()->is('metrics*')" :navigate="false">
+            Регистрация
+        </x-layouts.nav-link>
+    </div>
 
     <!-- Подсказка (показываем только в local-окружении) -->
     @env('local')

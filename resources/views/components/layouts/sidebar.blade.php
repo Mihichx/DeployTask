@@ -27,11 +27,11 @@
                 Задачи
             </x-layouts.nav-link>
 
-            <x-layouts.nav-link href="#" :active="request()->is('teams*')" icon="users">
+            <x-layouts.nav-link href="/teams" :active="request()->is('teams*')" icon="users">
                 Команды
             </x-layouts.nav-link>
 
-            <x-layouts.nav-link href="#" :active="request()->is('metrics*')" icon="chart-bar" :navigate="false">
+            <x-layouts.nav-link href="/metrics" :active="request()->is('metrics*')" icon="chart-bar" :navigate="false">
                 Метрики
             </x-layouts.nav-link>
         </nav>
