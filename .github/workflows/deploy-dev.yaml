@@ -1,0 +1,17 @@
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy
+        run: |
+          cd /mnt/storage/project/DeployTask
+          git pull origin dev
+          DOCKER_BUILDKIT=1 docker compose -f docker-compose.staging.yml up -d --build
+          docker compose -f docker-compose.staging.yml exec -T app php artisan migrate --force
+          docker image prune -f
