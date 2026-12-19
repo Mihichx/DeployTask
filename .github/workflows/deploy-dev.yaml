@@ -11,7 +11,8 @@ jobs:
       - name: Deploy
         run: |
           cd /mnt/storage/projects/deploytask
-          git pull origin dev
+          git fetch origin dev
+          git reset --hard origin/dev
           DOCKER_BUILDKIT=1 docker compose -f docker-compose.staging.yml up -d --build
           docker compose -f docker-compose.staging.yml exec -T app php artisan migrate --force
           docker image prune -f
