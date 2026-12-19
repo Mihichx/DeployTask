@@ -1,0 +1,26 @@
+name: Deploy to server (prod)
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    environment: production
+
+    steps:
+      - name: Deploy
+        run: |
+          cd /mnt/storage/projects/deploytask-prod
+          git fetch origin main
+          git reset --hard origin/main
+          DOCKER_BUILDKIT=1 docker compose -f docker-compose.prod.yml up -d --build
+          docker compose -f docker-compose.prod.yml exec -T app php artisan migrate --force
+          docker compose -f docker-compose.prod.yml exec -T app php artisan optimize
+          docker image prune -f
