@@ -1,11 +1,18 @@
+name: Deploy to server (dev)
+
 on:
   push:
     branches:
       - dev
 
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: self-hosted
+    environment: staging
 
     steps:
       - name: Deploy
