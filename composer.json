@@ -13,6 +13,7 @@
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^4.4",
+        "barryvdh/laravel-ide-helper": "^3.8",
         "buggregator/trap": "^1.15",
         "fakerphp/faker": "^1.23",
         "laravel-lang/lang": "^15.37",

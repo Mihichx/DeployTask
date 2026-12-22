@@ -12,7 +12,7 @@
         </div>
         <div class="min-w-0 flex-1">
             <p class="truncate text-xs font-medium text-white">{{ $name }}</p>
-            <p class="truncate text-[11px] text-orange-400/90">@ {{ $login }}</p>
+            <p class="truncate text-[11px] text-orange-400/90">{{ '@' . $login }}</p>
         </div>
     </div>
 

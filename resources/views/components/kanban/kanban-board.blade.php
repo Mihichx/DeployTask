@@ -94,7 +94,7 @@ new class extends Component {
                 <p class="text-xs text-zinc-400">Управление спринтом и статусами</p>
             </div>
 
-            <x-kanban.team-select :teams="$this->teams" :selectedTeamId="$selectedTeamId" />
+            <x-kanban.team-select :teams="$this->teams" :selectedTeamId="$this->selectedTeamId" />
         </div>
 
         <form wire:submit="addTask" class="flex gap-2">
@@ -110,7 +110,7 @@ new class extends Component {
     <div data-focus-show
         class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-xl bg-zinc-900/70 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-md">
 
-        <x-kanban.team-select :teams="$this->teams" :selectedTeamId="$selectedTeamId" direction="up" />
+        <x-kanban.team-select :teams="$this->teams" :selectedTeamId="$this->selectedTeamId" direction="up" />
 
         <button type="button" @click="$store.focus.toggle(false)"
             class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-zinc-400 hover:bg-zinc-900 hover:text-white transition-colors">
