@@ -18,11 +18,11 @@
         <x-dynamic-component
             :component="'icons.' . $icon"
             @class([
-                'h-4 w-4 shrink-0 transition-colors',
+                'h-4 w-4 shr-0 transition-colors',
                 'text-red-500' => $active,
                 'text-zinc-400 group-hover:text-white' => !$active,
             ])
-        />
+        ></x-dynamic-component>
     @endif
 
     <span class="truncate">{{ $slot }}</span>

@@ -38,7 +38,7 @@ new #[Layout('layouts.guest')] class extends Component
             Deploy<span class="text-red-500">Task</span>
         </h1>
 
-        <div wire:ignore x-data="phraseRotator(@js($phrases))" class="mt-2 min-h-11 flex items-center justify-center px-2">
+        <div wire:ignore x-data="phraseRotator(@js($this->phrases))" class="mt-2 min-h-11 flex items-center justify-center px-2">
             <p x-text="phrases[currentIndex]"
                 :class="visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-2 scale-95'"
                 class="text-sm text-zinc-400 transition-all duration-300 ease-out"></p>
