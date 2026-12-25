@@ -18,7 +18,7 @@
         </div>
 
         <nav class="space-y-1">
-            <x-layouts.nav-link href="/" :active="request()->is('/')" icon="squares-plus">
+            <x-layouts.nav-link href="/" :active="request()->is('/')" icon="squares-plus" :prefetch="false">
                 Задачи
             </x-layouts.nav-link>
 
@@ -26,7 +26,7 @@
                 Команды
             </x-layouts.nav-link>
 
-            <x-layouts.nav-link href="/metrics" :active="request()->is('metrics*')" icon="chart-bar" :navigate="true">
+            <x-layouts.nav-link href="/metrics" :active="request()->is('metrics*')" icon="chart-bar">
                 Метрики
             </x-layouts.nav-link>
         </nav>

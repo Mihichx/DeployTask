@@ -5,7 +5,9 @@ export default () => ({
 
     startDrag(taskId, el) {
         this.draggingTaskId = taskId;
-        this.draggingFromStatus = Number(el.closest('[data-column-body]').dataset.columnBody);
+        this.draggingFromStatus = Number(
+            el.closest("[data-column-body]").dataset.columnBody,
+        );
     },
 
     enterColumn(statusId) {
@@ -20,7 +22,7 @@ export default () => ({
         }
     },
 
-        dropTask(newStatusId) {
+    dropTask(newStatusId) {
         const taskId = this.draggingTaskId;
         const oldStatusId = this.draggingFromStatus;
 
@@ -29,8 +31,12 @@ export default () => ({
         }
 
         const card = this.$root.querySelector(`[data-task-id='${taskId}']`);
-        const oldBody = this.$root.querySelector(`[data-column-body='${oldStatusId}']`);
-        const newBody = this.$root.querySelector(`[data-column-body='${newStatusId}']`);
+        const oldBody = this.$root.querySelector(
+            `[data-column-body='${oldStatusId}']`,
+        );
+        const newBody = this.$root.querySelector(
+            `[data-column-body='${newStatusId}']`,
+        );
 
         if (card && oldBody && newBody) {
             // Вставляем карточку сразу в нужную позицию по двойному приоритету
@@ -50,26 +56,33 @@ export default () => ({
     insertSorted(columnBody, card) {
         const cardMine = Number(card.dataset.mine || 0);
         const cardPriority = Number(card.dataset.priority || 0);
+        const cardId = Number(card.dataset.taskId || 0);
+    
         const existingCards = Array.from(columnBody.querySelectorAll('[data-task-id]'));
-
+    
         // Ищем первую карточку, которая должна стоять НИЖЕ переносимой
         const insertBeforeEl = existingCards.find((other) => {
             const otherMine = Number(other.dataset.mine || 0);
             const otherPriority = Number(other.dataset.priority || 0);
-
-            // Если наша задача "моя", а соседняя "чужая" — ставим перед ней
+            const otherId = Number(other.dataset.taskId || 0);
+    
+            // 1. Сначала сравниваем "моя / чужая"
             if (cardMine !== otherMine) {
                 return cardMine > otherMine;
             }
-
-            // Если обе задачи в одной группе ("мои" или "чужие") — сравниваем приоритет
-            return cardPriority >= otherPriority;
+    
+            // 2. Затем сравниваем приоритет
+            if (cardPriority !== otherPriority) {
+                return cardPriority > otherPriority;
+            }
+    
+            // 3. При одинаковом приоритете выше стоит задача с большим ID (latest('id'))
+            return cardId > otherId;
         });
-
+    
         if (insertBeforeEl) {
             columnBody.insertBefore(card, insertBeforeEl);
         } else {
-            // Если подходящей карточки ниже нет — вставляем перед заглушкой [data-empty] (в самый низ списка)
             const emptyEl = columnBody.querySelector('[data-empty]');
             columnBody.insertBefore(card, emptyEl);
         }
@@ -81,9 +94,10 @@ export default () => ({
     },
 
     toggleEmptyState(columnBody) {
-        const emptyEl = columnBody.querySelector('[data-empty]');
-        const hasCards = columnBody.querySelectorAll('[data-task-id]').length > 0;
-        if (emptyEl) emptyEl.classList.toggle('hidden', hasCards);
+        const emptyEl = columnBody.querySelector("[data-empty]");
+        const hasCards =
+            columnBody.querySelectorAll("[data-task-id]").length > 0;
+        if (emptyEl) emptyEl.classList.toggle("hidden", hasCards);
     },
 
     resetDrag() {
@@ -93,12 +107,14 @@ export default () => ({
     },
 
     headerFocus: {
-        'x-show'() { return !this.focusMode },
-        'x-transition:enter': 'transition ease-out duration-200',
-        'x-transition:enter-start': 'opacity-0 -translate-y-2',
-        'x-transition:enter-end': 'opacity-100 translate-y-0',
-        'x-transition:leave': 'transition ease-in duration-150',
-        'x-transition:leave-start': 'opacity-100 translate-y-0',
-        'x-transition:leave-end': 'opacity-0 -translate-y-2',
+        "x-show"() {
+            return !this.focusMode;
+        },
+        "x-transition:enter": "transition ease-out duration-200",
+        "x-transition:enter-start": "opacity-0 -translate-y-2",
+        "x-transition:enter-end": "opacity-100 translate-y-0",
+        "x-transition:leave": "transition ease-in duration-150",
+        "x-transition:leave-start": "opacity-100 translate-y-0",
+        "x-transition:leave-end": "opacity-0 -translate-y-2",
     },
 });

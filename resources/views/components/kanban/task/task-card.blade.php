@@ -4,19 +4,43 @@
     $canMove = $task->assignees->contains('id', auth()->id());
 @endphp
 
-<div wire:key="task-{{ $task->id }}"
-    @if ($canMove) draggable="true"
+<div 
+    wire:key="task-{{ $task->id }}"
+    data-task-id="{{ $task->id }}"
+    data-mine="{{ $canMove ? 1 : 0 }}"
+    data-priority="{{ $task->task_priority_id ?? 0 }}"
+    @mouseenter="if (!draggingTaskId && window._prefetchedTaskId !== {{ $task->id }}) { 
+        clearTimeout(window._taskHoverTimer); 
+        window._taskHoverTimer = setTimeout(() => { 
+            window._prefetchedTaskId = {{ $task->id }}; 
+            $dispatch('prefetch-task', { taskId: {{ $task->id }}, teamId: {{ $task->team_id ?? 'null' }} }); 
+        }, 150); 
+    }"
+    @mouseleave="clearTimeout(window._taskHoverTimer)"
+    @mousedown="clearTimeout(window._taskHoverTimer)"
+    @click="
+        clearTimeout(window._taskHoverTimer);
+        if (window._prefetchedTaskId !== {{ $task->id }}) {
+            window._prefetchedTaskId = {{ $task->id }};
+            $dispatch('prefetch-task', { taskId: {{ $task->id }}, teamId: {{ $task->team_id ?? 'null' }} });
+        }
+        $dispatch('open-task-drawer');
+    "
+    @if ($canMove) 
+        draggable="true"
         @dragstart="
+            clearTimeout(window._taskHoverTimer);
             draggingTaskId = {{ $task->id }};
             draggingFromStatus = {{ $statusId }};
             $event.dataTransfer.effectAllowed = 'move';
         "
         @dragend="resetDrag()"
-        :class="draggingTaskId === {{ $task->id }} && 'opacity-60 scale-[0.98] rotate-1 border-orange-500! bg-zinc-900! shadow-lg shadow-orange-500/15'" @endif
+        :class="draggingTaskId === {{ $task->id }} && 'opacity-60 scale-[0.98] rotate-1 border-orange-500! bg-zinc-900! shadow-lg shadow-orange-500/15'" 
+    @endif
     @class([
         'relative rounded-lg border border-zinc-800/90 p-3 select-none',
-        'group bg-zinc-950 cursor-grab active:cursor-grabbing hover:border-zinc-600 hover:-translate-y-px hover:shadow-md hover:shadow-black/40 transition-[transform,border-color,box-shadow] duration-150' => $canMove,
-        'bg-zinc-950/40 border-zinc-800/50 cursor-default opacity-45 saturate-50 hover:opacity-75 transition-opacity duration-150' => !$canMove,
+        'group bg-zinc-950 cursor-pointer active:cursor-grabbing hover:border-zinc-600 hover:-translate-y-px hover:shadow-md hover:shadow-black/40 transition-[transform,border-color,box-shadow] duration-150' => $canMove,
+        'bg-zinc-950/40 border-zinc-800/50 cursor-pointer opacity-45 saturate-50 hover:opacity-75 transition-opacity duration-150' => !$canMove,
     ])>
 
     <!-- Верхняя строка: ID и Приоритет -->

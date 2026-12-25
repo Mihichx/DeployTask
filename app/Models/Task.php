@@ -136,7 +136,11 @@ class Task extends Model
     public function scopeWithBoardDetails(Builder $query): Builder
     {
         return $query
-            ->with(["priority", "creator", "assignees"])
+            ->with([
+                "priority:id,name,color",
+                "creator:id,name",
+                "assignees:id,name",
+            ])
             ->withCount([
                 "subtasks",
                 "subtasks as completed_subtasks_count" => fn(

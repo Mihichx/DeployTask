@@ -38,7 +38,7 @@
             <div wire:key="task-wrapper-{{ $task->id }}" data-task-id="{{ $task->id }}"
                 data-mine="{{ $isMine }}" data-priority="{{ $priorityWeight }}"
                 @dragstart="startDrag({{ $task->id }}, $el)">
-                <x-kanban.task-card :task="$task" :statusId="$status->id" />
+                <x-kanban.task.task-card :task="$task" :statusId="$status->id" />
             </div>
         @endforeach
 

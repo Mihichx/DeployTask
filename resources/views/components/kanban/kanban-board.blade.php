@@ -84,11 +84,13 @@ new class extends Component {
             'task_status_id' => $newStatusId,
             'closed_at' => $newStatusId === $doneStatusId ? now() : null,
         ]);
+
+        $this->dispatch('task-moved', taskId: $taskId, newStatusId: $newStatusId);
     }
 };
 ?>
 
-<div x-data="kanbanBoard" @task-move-denied.window="$wire.$refresh()" class="space-y-5">
+<div x-data="kanbanBoard" @task-move-denied.window="$wire.$refresh()" class="space-y-5  select-none">
     <!-- Шапка -->
     <div data-focus-hide x-bind="headerFocus"
         class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
@@ -101,13 +103,23 @@ new class extends Component {
             <x-kanban.team-select :teams="$this->teams" :selectedTeamId="$this->selectedTeamId" />
         </div>
 
-        <form wire:submit="addTask" class="flex gap-2">
-            <x-ui.input type="text" name="task" wire:model="newTaskTitle"
-                placeholder="Новая задача..." />
-            <x-ui.button target="addTask" loading-text="Создаём...">
-                + Добавить
-            </x-ui.button>
-        </form>
+        <div class="flex items-center gap-2">
+            <form wire:submit="addTask" class="flex gap-2">
+                <x-ui.input type="text" name="task" wire:model="newTaskTitle"
+                    placeholder="Новая задача..." />
+                <x-ui.button target="addTask" loading-text="Создаём...">
+                    + Добавить
+                </x-ui.button>
+            </form>
+
+            <button
+                type="button"
+                wire:click="openCreateDrawer"
+                class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition cursor-pointer"
+            >
+                Подробно
+            </button>
+        </div>
     </div>
 
     <!-- Плавающая панель в режиме фокусировки -->
@@ -131,4 +143,6 @@ new class extends Component {
             <x-kanban.column :status="$status" :tasks="$this->tasks->where('task_status_id', $status->id)" />
         @endforeach
     </div>
+
+    <livewire:kanban.task.task-drawer />
 </div>
