@@ -1,11 +1,13 @@
 <?php
 
+use App\Livewire\Forms\AuthForm;
 use App\Models\LoginPhrase;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
 new #[Layout('layouts.guest')] class extends Component
 {
+    public AuthForm $form;
     public array $phrases = [];
 
     public function mount(): void
@@ -15,7 +17,11 @@ new #[Layout('layouts.guest')] class extends Component
 
     public function register(): void
     {
-        // Здесь будет ваша логика валидации и создания пользователя
+        $this->form->registration();
+
+        session()->regenerate();
+
+        $this->redirect('/', navigate: true);
     }
 };
 ?>
@@ -43,15 +49,15 @@ new #[Layout('layouts.guest')] class extends Component
     <div class="space-y-4 rounded-2xl bg-zinc-900/60 p-6 shadow-2xl backdrop-blur-sm">
         <form wire:submit="register" class="space-y-4">
 
-            <x-ui.input label="Имя" name="form.name" placeholder="Иван Иванов" autofocus />
+            <x-ui.input label="Имя" name="form.name" wire:model="form.name" placeholder="Иван Иванов" autofocus />
 
-            <x-ui.input label="Логин" name="form.login" placeholder="owner_ivan" />
+            <x-ui.input label="Логин" name="form.login" wire:model="form.login" placeholder="owner_ivan" />
 
-            <x-ui.input type="email" label="Email" name="form.email" placeholder="owner@example.com" />
+            <x-ui.input type="email" label="Email" name="form.email" wire:model="form.email" placeholder="owner@example.com" />
 
-            <x-ui.input type="password" label="Пароль" name="form.password" placeholder="Минимум 8 символов" />
+            <x-ui.input type="password" label="Пароль" name="form.password" wire:model="form.password" placeholder="Минимум 8 символов" />
 
-            <x-ui.input type="password" label="Повторите пароль" name="form.password_confirmation"
+            <x-ui.input type="password" label="Повторите пароль" name="form.passwordConfirmation" wire:model="form.passwordConfirm"
                 placeholder="Ещё раз пароль" />
 
             <div class="pt-1">

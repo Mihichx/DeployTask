@@ -1,13 +1,13 @@
 <?php
 
-use App\Livewire\Forms\LoginForm;
+use App\Livewire\Forms\AuthForm;
 use App\Models\LoginPhrase;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
 new #[Layout('layouts.guest')] class extends Component
 {
-    public LoginForm $form;
+    public AuthForm $form;
     public array $phrases = [];
 
     public function mount(): void
