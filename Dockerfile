@@ -5,7 +5,7 @@ RUN apk add --no-cache bash nodejs npm \
     && install-php-extensions pdo_pgsql pgsql bcmath intl sodium zip
 
 # 2. Дополнительные расширения отдельным слоем (чтобы не пересобирать intl при правках)
-RUN install-php-extensions sockets
+RUN install-php-extensions sockets redis
 
 # Копируем Composer и разрешаем запуск от root без предупреждений
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
