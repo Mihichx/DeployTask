@@ -19,7 +19,7 @@ return new class extends Migration
             $table->timestamp('deadline')->nullable();
             $table->foreignId('created_by')->constrained('users')->cascadeOnDelete();
             $table->foreignId('parent_id')->nullable()->constrained('tasks')->cascadeOnDelete();
-            $table->foreignId('team_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('team_id')->nullable()->constrained()->cascadeOnDelete();
             $table->foreignId('task_priority_id')->nullable()->constrained('task_priorities')->nullOnDelete();
             $table->foreignId('task_status_id')->nullable()->constrained('task_statuses')->nullOnDelete();
             $table->timestamps();

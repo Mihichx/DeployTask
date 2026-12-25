@@ -6,6 +6,7 @@ use Livewire\Attributes\Async;
 use Livewire\Attributes\Renderless;
 use App\Services\TaskService;
 use App\Models\Task;
+use Illuminate\Support\Facades\Auth;
 
 new class extends Component {
     public ?int $selectedTeamId = null;
@@ -25,13 +26,15 @@ new class extends Component {
     #[Computed]
     public function teams()
     {
-        return app(TaskService::class)->getTeams();
+        $user = Auth::user();
+        return app(TaskService::class)->getTeams($user);
     }
 
     #[Computed]
     public function tasks()
     {
-        return app(TaskService::class)->getTasks($this->selectedTeamId);
+        $userId = Auth::id();
+        return app(TaskService::class)->getTasks($userId ? (int) $userId : null, $this->selectedTeamId);
     }
 
     #[Computed]
@@ -40,6 +43,7 @@ new class extends Component {
         return app(TaskService::class)->getStatuses();
     }
 
+    // Заглушка
     public function addTask(): void
     {
         $this->validate(['newTaskTitle' => 'required|min:2']);
@@ -49,7 +53,7 @@ new class extends Component {
             'task_status_id' => $this->statuses->first()?->id ?? 1,
             'story_points' => 1,
             'created_by' => auth()->id() ?? 1,
-            'team_id' => $this->selectedTeamId ?? 1,
+            'team_id' => $this->selectedTeamId ?? null,
         ]);
 
         $this->reset('newTaskTitle');
